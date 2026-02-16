@@ -1,0 +1,36 @@
+@model System.Collections.Generic.IEnumerable<(CineStore.Models.Genre,int)>
+
+@{
+    ViewBag.Title = "Activity6";
+    Layout = "_Layout";
+    var a = 1;
+}
+
+<h2>Activity6</h2>
+<p>The 3 most popular genres: </p>
+@if (@Model.Any())
+{
+    <dl class="row">
+        @foreach (var item in Model)
+        {
+            <dt class="col-sm-4">@(a++) ) @item.Item1.Name</dt>
+            <dd class="col-sm-8"><b>@item.Item2</b> Movie@(@item.Item2 == 1 ? "" : "s")</dd>
+        }
+    </dl>
+}
+else
+{
+    <p><b>No genre is popular.</b></p>
+}
+
+<div style="white-space: pre">
+    <h4>The query we used :</h4> 
+    <b>from</b> genre <b>in</b> _genres 
+    <b>join</b> movie <b>in</b> _movies
+        <b>on</b> genre.Id <b>equals</b> movie.GenreId
+    <b>group</b> movie <b>by</b> genre
+        <b>into</b> genreGroup
+        <b>orderby</b> genreGroup.Count() <b>descending</b>
+        <b>where</b> genreGroup.Any()
+    <b>select</b> <b>new</b> { genre = genreGroup.Key, count = genreGroup.Count() }
+</div>

@@ -1,0 +1,55 @@
+@model System.Collections.Generic.IEnumerable<CineStore.Models.Movie>
+
+@{
+    ViewBag.Title = "Activity1";
+    Layout = "_Layout";
+}
+
+<h2>Activity1</h2>
+<p>The list of movies whose genre is "Historical", and whose stock is &GT; 0:</p>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Stock</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Name</td>
+                <td>@movie.Genre?.Name</td>
+                <td>@movie.Stock</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p><b>No Historical movie does currently exist in stock.</b></p>
+}
+
+<div style="white-space: pre">
+    <h4>The query we used :</h4>
+    <b>from</b> movie <b>in</b> _movies
+    <b>join</b> genre <b>in</b> _genres
+    <b>on</b> movie.GenreId <b>equals</b> genre.Id
+    <b>where</b> genre.Name == "Historical"
+    <b>where</b> movie.Stock &gt; 0
+    <b>select</b> new Movie
+    {
+        Id = movie.Id,
+        Name = movie.Name,
+        GenreId = movie.GenreId,
+        Stock = movie.Stock,
+        ReleaseDate = movie.ReleaseDate,
+        ImageFile = movie.ImageFile,
+        Genre = genre
+    }
+</div>

@@ -1,0 +1,39 @@
+@model System.Collections.Generic.IEnumerable<CineStore.Models.Movie>
+
+@{
+    ViewBag.Title = "Activity5";
+    Layout = "_Layout";
+}
+
+<h2>Activity5</h2>
+<p>The list of movies with their genres (using: <b>join</b>): </p>
+@if (@Model.Any())
+{
+    <dl class="row">
+        @foreach (var item in Model)
+        {
+            <dt class="col-sm-4">@item.Name</dt>
+            <dd class="col-sm-8">@(item.Genre?.Name ?? "Not Specified")</dd>
+        }
+    </dl>
+}
+else
+{
+    <p><b>No Movies do exist at all.</b></p>
+}
+<div style="white-space: pre">
+    <h4>The query we used :</h4> 
+    <b>from</b> genre <b>in</b> _genres 
+    <b>join</b> movie <b>in</b> _movies
+    <b>on</b> genre.Id <b>equals</b> movie.GenreId
+    <b>select</b> <b>new</b> Movie
+    {
+    Id = movie.Id,
+    Name = movie.Name,
+    GenreId = movie.GenreId,
+    Stock = movie.Stock,
+    ReleaseDate = movie.ReleaseDate,
+    ImageFile = movie.ImageFile,
+    Genre = genre
+    }
+</div>

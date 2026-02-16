@@ -1,0 +1,14 @@
+@model int
+
+@{
+    ViewBag.Title = "Activity3";
+    Layout = "_Layout";
+}
+
+<h2>Activity3</h2>
+<p>The total number of movies in the market : <b>@Model</b>.</p>
+
+<div style="white-space: pre">
+    <h4>The code we used :</h4>
+    context.Set&lt;Movie&gt;().CountAsync()
+</div>

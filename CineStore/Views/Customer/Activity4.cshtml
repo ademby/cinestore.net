@@ -1,0 +1,31 @@
+@model System.Collections.Generic.IEnumerable<CineStore.Models.Customer>
+
+@{
+    ViewBag.Title = "Activity4";
+    Layout = "_Layout";
+}
+
+<h2>Activity4</h2>
+<p>The list of <b>subscribed</b> customers with discount over <b>10%</b>: </p>
+@if (@Model.Any())
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>@item.Name</li>
+        }
+    </ul>
+}
+else
+{
+    <p><b>No customer fits the criteria.</b></p>
+}
+
+<div style="white-space: pre">
+<h4>The query we used :</h4> 
+<b>from</b> customer <b>in</b> _customers 
+<b>join</b> membership <b>in</b> _memberships
+<b>on</b> customer.MembershipTypeId <b>on</b> membership.Id
+<b>where</b> customer.isSubscribed == true && membership.DiscountRate >= 10
+<b>select</b> customer
+</div>

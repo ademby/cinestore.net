@@ -1,0 +1,30 @@
+[
+  {
+    "Id": 1,
+    "Name": "Basic",
+    "SignUpFee": 0,
+    "DurationInMonth": 0,
+    "DiscountRate": 0
+  },
+  {
+    "Id": 2,
+    "Name": "Geek",
+    "SignUpFee": 30,
+    "DurationInMonth": 1,
+    "DiscountRate": 10
+  },
+  {
+    "Id": 3,
+    "Name": "Monster",
+    "SignUpFee": 90,
+    "DurationInMonth": 3,
+    "DiscountRate": 15
+  },
+  {
+    "Id": 4,
+    "Name": "Legend",
+    "SignUpFee": 300,
+    "DurationInMonth": 12,
+    "DiscountRate": 20
+  }
+]

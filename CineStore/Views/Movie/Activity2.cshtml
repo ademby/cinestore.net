@@ -1,0 +1,29 @@
+@model System.Collections.Generic.IEnumerable<CineStore.Models.Movie>
+
+@{
+    ViewBag.Title = "Activity2";
+    Layout = "_Layout";
+}
+
+<h2>Activity2</h2>
+<p>The list of movies sorted by release date and by name:</p>
+@if (@Model.Any())
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>@item.ReleaseDate?.ToString(format: "yyyy MMM") :---> @item.Name</li>
+        }
+    </ul>
+}
+else
+{
+    <p><b>No movies do exist at all.</b></p>
+}
+
+<div style="white-space: pre">
+    <h4>The query we used :</h4> 
+    <b>from</b> movie <b>in</b> _movies 
+    <b>orderby</b> movie.ReleaseDate <b>descending</b>, movie.Name
+    <b>select</b> movie
+</div>

@@ -1,0 +1,14 @@
+@model System.Collections.Generic.List<CineStore.Models.ApplicationUser>
+
+@{
+    ViewBag.Title = "Users";
+    Layout = "_Layout";
+}
+
+<h2>Users</h2>
+<ul>
+    @foreach (var user in Model)
+    {
+        <li>@user.Email - @user.City</li>
+    }
+</ul>

@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 1,
+    "Name": "Ar-Risela",
+    "ImageFile": "860_le_message_1976.jpg",
+    "ReleaseDate": "1976-07-08",
+    "GenreId": "1cd8ab98-6324-430a-a0ed-a5fbb6a26068",
+    "Stock": 12
+  },
+  {
+    "Id": 2,
+    "Name": "Omar Al-Mokhtar",
+    "ImageFile": "omarAlMokhtar.jpg",
+    "ReleaseDate": "1981-04-17",
+    "GenreId": "5a585313-13a8-4501-8f37-223f13a258b6",
+    "Stock": 2
+  },
+  {
+    "Id": 3,
+    "Name": "Al-Qadisiya ",
+    "ImageFile": "alqadisiya.jpg",
+    "ReleaseDate": "1981-07-13",
+    "GenreId": "6940a701-dedd-4350-9ed7-b701a8b64d74",
+    "Stock": 0
+  },
+  {
+    "Id": 4,
+    "Name": "Ghazi Othman",
+    "ImageFile": "othman.jpg",
+    "ReleaseDate": "2019-11-20",
+    "GenreId": "d88e27c8-ec28-4e51-ab35-ba69a677f00b",
+    "Stock": 30
+  },
+  {
+    "Id": 5,
+    "Name": "Ghazi Ertugrul",
+    "ImageFile": "Ertugrul.jpg",
+    "ReleaseDate": "2014-12-10",
+    "GenreId": "1cd8ab98-6324-430a-a0ed-a5fbb6a26068",
+    "Stock": 20
+  }
+]

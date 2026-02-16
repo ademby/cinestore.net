@@ -1,0 +1,54 @@
+@model CineStore.Models.Movie
+@{
+    var msg = Model != null ? "Details of Movie" : "Invalid Movie Id";
+    ViewData["Title"] = msg;    
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2 class="m-3 display-4">@msg</h2>
+@if (Model != null)
+{
+    <div class="d-flex align-items-start mb-3">
+        <div class="col-md-4 d-flex justify-content-center">
+            @if (!string.IsNullOrEmpty(Model.ImageFile))
+            {
+                <img src="~/images/@Model.ImageFile"
+                     alt="@Model.Name Poster"
+                     class="img-fluid rounded"
+                     style="max-height: 300px; object-fit: cover;"/>
+            }
+            else
+            {
+                <div class="d-flex align-items-center justify-content-center bg-light border rounded"
+                     style="width: 100%; max-width: 250px; height: 300px;">
+                    <span class="text-muted">No Image</span>
+                </div>
+            }
+        </div>
+
+        <!-- Movie Details -->
+        <div class="col-md-8">
+            <dl class="row">
+
+                <dt class="col-sm-4">Id</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">Name</dt>
+                <dd class="col-sm-8">@Model.Name</dd>
+
+                <dt class="col-sm-4">Genre</dt>
+                <dd class="col-sm-8">@(Model.Genre?.Name ?? "No Genre")</dd>
+
+                <dt class="col-sm-4">Release Date</dt>
+                <dd class="col-sm-8">
+                    @(Model.ReleaseDate?.ToString(format: "d MMMM yyyy") ?? "Not Available")
+                </dd>
+
+                <dt class="col-sm-4">Stock</dt>
+                <dd class="col-sm-8">@Model.Stock</dd>
+
+            </dl>
+
+            <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+    </div>
+}

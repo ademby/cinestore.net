@@ -1,0 +1,18 @@
+[
+  {
+    "Id": "1cd8ab98-6324-430a-a0ed-a5fbb6a26068",
+    "Name": "Historical"
+  },
+  {
+    "Id": "5a585313-13a8-4501-8f37-223f13a258b6",
+    "Name": "Documentary"
+  },
+  {
+    "Id": "6940a701-dedd-4350-9ed7-b701a8b64d74",
+    "Name": "Educational"
+  },
+  {
+    "Id": "d88e27c8-ec28-4e51-ab35-ba69a677f00b",
+    "Name": "Other"
+  }
+]

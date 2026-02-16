@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "Name": "John Smith",
+    "isSubscribed": false,
+    "MembershipTypeId": 1
+  },
+  {
+    "Id": 2,
+    "Name": "Mary Williams",
+    "isSubscribed": true,
+    "MembershipTypeId": 2
+  },
+  {
+    "Id": 3,
+    "Name": "Peter Jones",
+    "isSubscribed": false,
+    "MembershipTypeId": 4
+  },
+  {
+    "Id": 4,
+    "Name": "James Johnson",
+    "isSubscribed": true,
+    "MembershipTypeId": 3
+  }
+]

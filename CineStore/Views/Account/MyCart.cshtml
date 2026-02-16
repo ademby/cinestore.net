@@ -1,0 +1,48 @@
+@using CineStore.Models
+@using Microsoft.AspNetCore.Identity
+
+@model CineStore.Models.Cart
+
+@{
+    ViewBag.Title = "My Cart";
+    Layout = "_Layout";
+}
+
+@inject SignInManager<ApplicationUser> SignInManager
+
+<h2>My Cart</h2>
+@if (!SignInManager.IsSignedIn(User))
+{
+    <p>Please <b>login</b> to check your cart.</p>
+}
+else if(@Model == null || @Model.Movies == null)
+{
+    <p>You do not have a cart. Reach out to the admins.</p>
+}
+else if (@Model.Movies.Any())
+{
+    <ul>
+        @foreach (var item in Model.Movies)
+        {
+            <li>@item.Name</li>
+            @if (!string.IsNullOrEmpty(item.ImageFile))
+            {
+                <img src="~/images/@item.ImageFile"
+                     alt="@item.Name"
+                     class="img-thumbnail"
+                     style="width: 100px; height: 120px; object-fit: cover;" />
+            }
+            else 
+            {
+                <div class="img-thumbnail d-flex justify-content-center align-items-center border bg-light rounded"
+                     style="width: 100px; height: 120px; object-fit: cover; border-radius: 5px;">
+                    <span class="text-muted small">No Image</span>
+                </div>
+            }
+        }
+    </ul>
+}
+else
+{
+    <p><b>No movies in your cart yet.</b></p>
+}
